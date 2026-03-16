@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Cerámico — Tradición San Francisco</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;font-size:14px}
+.app{padding:1.5rem 1rem;max-width:920px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:8px}
+.header h1{font-size:18px;font-weight:500}
+.header p{font-size:11px;color:#666;margin-top:2px}
+.sec{background:#fff;border:0.5px solid #ddd;border-radius:12px;padding:1.25rem;margin-bottom:.75rem}
+.sec-title{font-size:14px;font-weight:500;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:0.5px solid #eee}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.f:last-child{margin-bottom:0}
+label.lbl{font-size:11px;color:#666;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+input,select,textarea{width:100%;font-size:13px;padding:7px 10px;border:0.5px solid #ccc;border-radius:8px;background:#fff;color:#1a1a18;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:#534AB7;box-shadow:0 0 0 2px rgba(83,74,183,.12)}
+input.err-i,select.err-i{border-color:#e24b4a!important}
+input[readonly]{background:#f5f4f0;color:#888;cursor:default}
+textarea{resize:vertical;min-height:64px}
+.err-msg{font-size:11px;color:#a32d2d;margin-top:2px;min-height:14px}
+.cb-group{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+.cb-item{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;user-select:none}
+.cb-item input[type=checkbox]{width:13px;height:13px;margin:0;cursor:pointer;accent-color:#534AB7}
+.campo-card{background:#f9f8f5;border:0.5px solid #ddd;border-radius:8px;padding:.9rem;margin-bottom:.6rem}
+.campo-card.has-err{border-color:#e24b4a}
+.campo-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem}
+.btn{font-size:13px;padding:6px 14px;border:0.5px solid #ccc;border-radius:8px;background:transparent;color:#1a1a18;cursor:pointer;transition:background .1s}
+.btn:hover{background:#f0eff0}
+.btn-primary{background:#534AB7;color:#EEEDFE;border-color:#534AB7;font-weight:500;padding:9px 22px}
+.btn-primary:hover{background:#3C3489}
+.btn-danger{color:#a32d2d;border-color:#f09595;font-size:11px;padding:3px 9px}
+.btn-sm{font-size:12px;padding:4px 11px}
+.status{font-size:12px;padding:8px 12px;border-radius:8px;margin-top:.5rem}
+.st-ok{background:#E1F5EE;color:#085041}
+.st-err{background:#FCEBEB;color:#a32d2d}
+.st-saving{background:#E6F1FB;color:#0C447C}
+.badge{display:inline-flex;align-items:center;font-size:11px;padding:2px 9px;border-radius:8px;font-weight:500;background:#f0eff0;color:#666}
+.badge-ok{background:#E1F5EE;color:#085041}
+.tabs{display:flex;gap:3px;margin-bottom:.9rem;flex-wrap:wrap}
+.tab{font-size:12px;padding:5px 14px;border:0.5px solid #ddd;border-radius:8px;background:transparent;color:#666;cursor:pointer}
+.tab.active{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC;font-weight:500}
+.panel{display:none}.panel.active{display:block}
+.step-bar{display:flex;gap:0;margin-bottom:1rem;border:0.5px solid #ddd;border-radius:10px;overflow:hidden}
+.step{flex:1;padding:7px 4px;text-align:center;font-size:11px;color:#888;cursor:pointer;border-right:0.5px solid #ddd;background:transparent}
+.step:last-child{border-right:none}
+.step.active{background:#EEEDFE;color:#3C3489;font-weight:500}
+.step.done{background:#E1F5EE;color:#085041}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;gap:8px}
+.divider{border:none;border-top:0.5px solid #eee;margin:.65rem 0}
+.tipo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.tipo-card{border:0.5px solid #ccc;border-radius:12px;padding:.85rem .75rem;cursor:pointer;text-align:center;transition:all .15s;background:#fff}
+.tipo-card:hover{background:#f9f8f5}
+.tipo-card.selected{border-color:#534AB7;background:#EEEDFE}
+.tipo-card .tc-label{font-size:13px;font-weight:500}
+.tipo-card.selected .tc-label{color:#3C3489}
+.tipo-card .tc-sub{font-size:10px;color:#888;margin-top:2px}
+.forma-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px;margin-top:8px}
+.forma-card{border:0.5px solid #ddd;border-radius:8px;padding:7px 5px;cursor:pointer;text-align:center;transition:all .15s;background:#fff}
+.forma-card:hover{background:#f9f8f5}
+.forma-card.selected{border-color:#534AB7;background:#EEEDFE}
+.forma-card .fc-label{font-size:12px;font-weight:500}
+.forma-card.selected .fc-label{color:#3C3489}
+.forma-card .fc-cds{font-size:10px;color:#888;margin-top:2px}
+.cd-pill{display:inline-flex;font-size:11px;padding:2px 7px;border-radius:20px;background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;margin:2px;font-weight:500}
+.sym-group{margin-bottom:.6rem}
+.sym-group-title{font-size:11px;font-weight:500;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.sym-pills{display:flex;flex-wrap:wrap;gap:4px}
+.sym-pill{font-size:12px;padding:3px 10px;border:0.5px solid #ccc;border-radius:20px;cursor:pointer;background:transparent;color:#1a1a18}
+.sym-pill:hover{background:#f0eff0}
+.sym-pill.selected{background:#534AB7;color:#EEEDFE;border-color:#534AB7}
+.sector-btn{font-size:12px;padding:4px 12px;border:0.5px solid #ccc;border-radius:20px;cursor:pointer;background:transparent;color:#1a1a18;margin:3px}
+.sector-btn:hover{background:#f0eff0}
+.sector-btn.active{background:#534AB7;color:#EEEDFE;border-color:#534AB7}
+.plano-wrap{margin-top:.75rem;border:0.5px solid #ddd;border-radius:8px;overflow:hidden;background:#f9f8f5}
+.plano-title{font-size:12px;font-weight:500;padding:6px 10px;border-bottom:0.5px solid #eee;color:#666}
+.preview-table{width:100%;font-size:12px;border-collapse:collapse}
+.preview-table td{padding:4px 7px;border-bottom:0.5px solid #eee;vertical-align:top}
+.preview-table td:first-child{color:#666;width:38%;font-weight:500}
+.preview-block{background:#f9f8f5;border-radius:8px;padding:.65rem;margin-bottom:.5rem}
+.preview-block-title{font-size:12px;font-weight:500;margin-bottom:.4rem;color:#666}
+details summary{user-select:none}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="header">
+  <div>
+    <h1>Registro cerámico</h1>
+    <p>Tradición San Francisco · Jujuy, Argentina</p>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <span id="frag-badge" class="badge">sin ID</span>
+    <button class="btn btn-sm" onclick="showTab('preview')">Vista previa</button>
+    <button class="btn btn-sm" onclick="exportCSV()">Exportar CSV</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" id="tab-form" onclick="showTab('form')">Formulario</button>
+  <button class="tab" id="tab-preview" onclick="showTab('preview')">Vista previa</button>
+  <button class="tab" id="tab-ref" onclick="showTab('ref')">Referencias</button>
+  <button class="tab" id="tab-sheets" onclick="showTab('sheets')">Apps Script</button>
+  <button class="tab" id="tab-cfg" onclick="showTab('cfg')">Config</button>
+</div>
+
+<!-- FORMULARIO -->
+<div class="panel active" id="panel-form">
+<div class="step-bar">
+  <div class="step active" id="st0" onclick="goStep(0)">1 · Contexto</div>
+  <div class="step" id="st1" onclick="goStep(1)">2 · Tecnología</div>
+  <div class="step" id="st2" onclick="goStep(2)">3 · Campos</div>
+  <div class="step" id="st3" onclick="goStep(3)">4 · Fotos</div>
+</div>
+
+<!-- PASO 0: CONTEXTO -->
+<div id="step0">
+  <div class="sec">
+    <div class="sec-title">Información contextual</div>
+    <div class="g3">
+      <div class="f"><label class="lbl">Caja</label><input id="caja" placeholder="Ej: 12"></div>
+      <div class="f"><label class="lbl">ID fragmento *</label><input id="id_frag" placeholder="Ej: ID98" oninput="updateBadge();clearErr('id_frag')"><div class="err-msg" id="err-id_frag"></div></div>
+      <div class="f"><label class="lbl">Sigla</label><input id="sigla" placeholder="Ej: SF-098"></div>
+    </div>
+    <div class="f">
+      <label class="lbl">Sitio *</label>
+      <select id="sitio" onchange="onSitioChange();clearErr('sitio')">
+        <option value="">Seleccionar sitio</option>
+        <option value="1">1 — Pozo de la Chola</option>
+        <option value="2">2 — Moralito</option>
+        <option value="3">3 — Aguas Negras</option>
+        <option value="4">4 — Cerro Pereyra</option>
+        <option value="5">5 — Colección CREA</option>
+        <option value="6">6 — Museo Pablo Baldin</option>
+        <option value="7">7 — Güemes</option>
+        <option value="8">8 — Otros</option>
+      </select>
+      <div class="err-msg" id="err-sitio"></div>
+    </div>
+
+    <!-- MAPA REGIONAL -->
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;color:#888;margin-bottom:5px;font-weight:500">Mapa regional — Río San Francisco (clic para seleccionar sitio)</div>
+      <svg id="mapa-reg" width="100%" viewBox="0 0 680 200" style="border-radius:8px;border:0.5px solid #ddd;background:#c8dba8">
+        <rect width="680" height="200" fill="#c8dba8"/>
+        <rect x="0" y="0" width="175" height="200" fill="#b0c890"/>
+        <path d="M185 0 Q215 35 198 80 Q180 125 205 165 Q225 190 218 200" fill="none" stroke="#7ab8d4" stroke-width="30" stroke-linecap="round"/>
+        <path d="M185 0 Q215 35 198 80 Q180 125 205 165 Q225 190 218 200" fill="none" stroke="#9ecfe3" stroke-width="18" stroke-linecap="round"/>
+        <text x="196" y="100" font-size="10" fill="#3a7a98" font-family="sans-serif" transform="rotate(-72,196,100)">Río San Francisco</text>
+        <rect x="240" y="10" width="430" height="180" rx="4" fill="#d4e8b0" stroke="#a0bc80" stroke-width="0.5"/>
+        <g style="cursor:pointer" id="dot-1" onclick="clickSitioMapa(1)">
+          <circle cx="500" cy="70" r="6" fill="#534AB7" stroke="white" stroke-width="2"/>
+          <text x="512" y="66" font-size="10" fill="#26215C" font-family="sans-serif" font-weight="500">Pozo de la Chola</text>
+          <text x="512" y="77" font-size="9" fill="#888" font-family="sans-serif">24°7'54"S 64°42'39"O</text>
+        </g>
+        <g style="cursor:pointer" id="dot-2" onclick="clickSitioMapa(2)">
+          <circle cx="360" cy="130" r="6" fill="#534AB7" stroke="white" stroke-width="2"/>
+          <text x="372" y="126" font-size="10" fill="#26215C" font-family="sans-serif" font-weight="500">Moralito</text>
+          <text x="372" y="137" font-size="9" fill="#888" font-family="sans-serif">24°10'54"S 64°52'8"O</text>
+        </g>
+        <g style="cursor:pointer" id="dot-3" onclick="clickSitioMapa(3)">
+          <circle cx="570" cy="45" r="5" fill="#888" stroke="white" stroke-width="1.5"/>
+          <text x="580" y="41" font-size="9" fill="#555" font-family="sans-serif">Aguas Negras</text>
+        </g>
+        <g style="cursor:pointer" id="dot-4" onclick="clickSitioMapa(4)">
+          <circle cx="610" cy="110" r="5" fill="#888" stroke="white" stroke-width="1.5"/>
+          <text x="620" y="106" font-size="9" fill="#555" font-family="sans-serif">C. Pereyra</text>
+        </g>
+        <g style="cursor:pointer" id="dot-7" onclick="clickSitioMapa(7)">
+          <circle cx="295" cy="55" r="5" fill="#888" stroke="white" stroke-width="1.5"/>
+          <text x="305" y="51" font-size="9" fill="#555" font-family="sans-serif">Güemes</text>
+        </g>
+        <text x="8" y="195" font-size="8" fill="#888" font-family="sans-serif">↑N  —  posición aproximada según coordenadas GPS</text>
+      </svg>
+    </div>
+
+    <!-- SECTORES (Pozo de la Chola / Moralito) -->
+    <div id="sector-wrap" style="display:none">
+      <div class="g2" style="margin-bottom:8px">
+        <div class="f">
+          <label class="lbl">Sector</label>
+          <div id="sector-btns" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px"></div>
+          <input type="hidden" id="sector">
+        </div>
+        <div class="f"><label class="lbl">Cuadrícula</label><input id="cuadricula" placeholder="Ej: B-34"></div>
+      </div>
+      <div id="plano-wrap" class="plano-wrap" style="display:none">
+        <div class="plano-title" id="plano-title">Plano del sitio</div>
+        <div id="plano-svg-wrap" style="padding:8px;overflow-x:auto"></div>
+      </div>
+    </div>
+    <div id="cuadricula-simple-wrap" style="display:none">
+      <div class="f"><label class="lbl">Cuadrícula</label><input id="cuadricula-simple" placeholder="Ej: 34/7"></div>
+    </div>
+
+    <div class="g2" style="margin-top:8px">
+      <div class="f"><label class="lbl">Nivel</label><input id="nivel" placeholder="Ej: 2"></div>
+      <div class="f"><label class="lbl">Asociado a fechados</label><input id="fechados" placeholder="Ej: C14 AMS 1200±30"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label class="lbl">Publicación asociada</label><input id="publicacion" placeholder="Autor/Año o título"></div>
+      <div class="f"><label class="lbl">Link publicación</label><input id="link_pub" placeholder="https://doi.org/..."></div>
+    </div>
+  </div>
+  <div class="nav-row"><div></div><button class="btn btn-primary" onclick="nextStep(0)">Siguiente →</button></div>
+</div>
+
+<!-- PASO 1: TECNOLOGÍA -->
+<div id="step1" style="display:none">
+  <div class="sec">
+    <div class="sec-title">Información tecnológica</div>
+    <label class="lbl" style="display:block;margin-bottom:6px">Tipo de pieza *</label>
+    <div class="tipo-cards">
+      <div class="tipo-card" id="tc-1" onclick="selectTipo(1)">
+        <svg width="50" height="32" viewBox="0 0 52 36"><ellipse cx="26" cy="18" rx="22" ry="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 18 Q26 34 48 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div class="tc-label">Abierta</div><div class="tc-sub">Escudilla · Vaso · Cuenco</div>
+      </div>
+      <div class="tipo-card" id="tc-2" onclick="selectTipo(2)">
+        <svg width="38" height="46" viewBox="0 0 52 56"><path d="M14 48 Q10 32 18 18 Q26 6 34 18 Q42 32 38 48 Q32 54 26 55 Q20 54 14 48Z" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="26" cy="12" rx="6" ry="3" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <div class="tc-label">Cerrada</div><div class="tc-sub">Botella · Cántaro · Olla · V.anular</div>
+      </div>
+      <div class="tipo-card" id="tc-3" onclick="selectTipo(3)">
+        <svg width="50" height="30" viewBox="0 0 52 36"><rect x="8" y="18" width="30" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="10" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="tc-label">Pipa</div><div class="tc-sub">CD20 · CD21 · CD22</div>
+      </div>
+    </div>
+    <div class="err-msg" id="err-tipo" style="margin-bottom:6px"></div>
+    <div id="forma-section" style="display:none">
+      <label class="lbl" style="display:block;margin-bottom:5px">Forma primaria *</label>
+      <div class="forma-grid" id="forma-grid"></div>
+      <div class="err-msg" id="err-forma"></div>
+    </div>
+    <div id="cd-preview" style="display:none;margin-top:8px;padding:7px 10px;background:#f5f4f0;border-radius:8px">
+      <div style="font-size:11px;color:#888;margin-bottom:3px;font-weight:500">CDs habilitados para esta forma:</div>
+      <div id="cd-preview-pills"></div>
+    </div>
+    <hr class="divider" style="margin-top:12px">
+    <div class="g2" style="margin-top:8px">
+      <div class="f"><label class="lbl">Cocción</label>
+        <select id="coccion">
+          <option value="">Seleccionar</option>
+          <option value="1">1 — Oxidante</option>
+          <option value="2">2 — Reductora</option>
+          <option value="3">3 — Mixta</option>
+        </select>
+      </div>
+      <div class="f"><label class="lbl">Superficie decorada *</label>
+        <select id="sup_dec" onchange="updateFaces();clearErr('sup_dec')">
+          <option value="">Seleccionar</option>
+          <option value="1">1 — Externa</option>
+          <option value="2">2 — Interna</option>
+          <option value="3">3 — Ambas</option>
+        </select>
+        <div class="err-msg" id="err-sup_dec"></div>
+      </div>
+    </div>
+    <div class="f"><label class="lbl">Campos decorados (auto)</label><input id="total_campos" readonly></div>
+  </div>
+  <div class="nav-row"><button class="btn" onclick="goStep(0)">← Anterior</button><button class="btn btn-primary" onclick="nextStep(1)">Siguiente →</button></div>
+</div>
+
+<!-- PASO 2: CAMPOS DECORATIVOS -->
+<div id="step2" style="display:none">
+  <div class="sec">
+    <div class="sec-title" style="display:flex;justify-content:space-between;align-items:center">
+      <span>Campos decorativos</span>
+      <div id="campos-err-summary" style="font-size:11px;color:#a32d2d;display:none"></div>
+    </div>
+    <div id="face-ext">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+        <div style="font-size:13px;font-weight:500">Cara externa</div>
+        <button class="btn btn-sm" onclick="addCampo('ext')">+ Campo externo</button>
+      </div>
+      <div id="campos-ext"></div>
+    </div>
+    <div id="face-int" style="display:none">
+      <hr class="divider">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;margin-top:.5rem">
+        <div style="font-size:13px;font-weight:500">Cara interna</div>
+        <button class="btn btn-sm" onclick="addCampo('int')">+ Campo interno</button>
+      </div>
+      <div id="campos-int"></div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn" onclick="goStep(1)">← Anterior</button><button class="btn btn-primary" onclick="nextStep(2)">Siguiente →</button></div>
+</div>
+
+<!-- PASO 3: FOTOS -->
+<div id="step3" style="display:none">
+  <div class="sec">
+    <div class="sec-title">Documentación fotográfica</div>
+    <div class="g2">
+      <div class="f"><label class="lbl">Foto externa 1</label><input id="foto_ext1" placeholder="ID98-externo-01 o URL"></div>
+      <div class="f"><label class="lbl">Foto externa 2</label><input id="foto_ext2" placeholder="ID98-externo-02 o URL"></div>
+    </div>
+    <div id="fotos-int-row" style="display:none" class="g2">
+      <div class="f"><label class="lbl">Foto interna 1</label><input id="foto_int1" placeholder="ID98-interno-01 o URL"></div>
+      <div class="f"><label class="lbl">Foto interna 2</label><input id="foto_int2" placeholder="ID98-interno-02 o URL"></div>
+    </div>
+    <div style="margin-top:8px">
+      <label class="cb-item" style="font-size:13px"><input type="checkbox" id="fotog" onchange="toggleFotog()"> Fotogrametría realizada</label>
+      <div id="fotog-link" style="display:none;margin-top:8px" class="f">
+        <label class="lbl">Link fotogrametría</label><input id="link_fotog" placeholder="https://...">
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Observaciones</div>
+    <div class="f"><textarea id="obs" placeholder="Publicaciones, notas de contexto, estado de conservación, etc."></textarea></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn" onclick="goStep(2)">← Anterior</button>
+    <button class="btn btn-primary" onclick="guardar()">Guardar fragmento + campos</button>
+  </div>
+  <div id="status" style="display:none" class="status"></div>
+</div>
+</div>
+
+<!-- VISTA PREVIA -->
+<div class="panel" id="panel-preview">
+  <div class="sec"><div class="sec-title">Vista previa del registro</div><div id="preview-content"><div style="font-size:13px;color:#888">Completá el formulario para ver la vista previa.</div></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="guardar()">Guardar en Google Sheets</button>
+    <button class="btn" onclick="exportCSV()">Exportar CSV</button>
+    <button class="btn" onclick="showTab('form')">← Editar</button>
+  </div>
+</div>
+
+<!-- REFERENCIAS -->
+<div class="panel" id="panel-ref">
+  <div class="sec"><div class="sec-title">Formas y campos decorativos</div><div id="ref-formas"></div></div>
+  <div class="sec"><div class="sec-title">Técnicas decorativas</div><div id="ref-tecnicas"></div></div>
+  <div class="sec"><div class="sec-title">Clases de simetría</div><div id="ref-simetrias"></div></div>
+  <div class="sec"><div class="sec-title">Esquemas nuevos (23+)</div><div id="ref-esq-nuevos"></div></div>
+</div>
+
+<!-- APPS SCRIPT -->
+<div class="panel" id="panel-sheets">
+  <div class="sec">
+    <div class="sec-title">Código Apps Script — Google Sheets</div>
+    <p style="font-size:12px;color:#666;margin-bottom:.75rem">Pegá este código en tu proyecto de Apps Script (extensions → Apps Script en Google Sheets). Crea las 3 hojas automáticamente.</p>
+    <div style="background:#f5f4f0;border-radius:8px;padding:.9rem;font-family:monospace;font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-all" id="script-code"></div>
+    <div style="display:flex;gap:8px;margin-top:.75rem;align-items:center">
+      <button class="btn btn-sm" onclick="copyScript()">Copiar código</button>
+      <div id="copy-ok" style="display:none;font-size:12px;color:#085041">¡Copiado!</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIG -->
+<div class="panel" id="panel-cfg">
+  <div class="sec">
+    <div class="sec-title">Configuración Google Sheets</div>
+    <div class="g2">
+      <div class="f"><label class="lbl">Endpoint (Apps Script Web App URL)</label><input id="endpoint" placeholder="https://script.google.com/macros/s/.../exec"><div class="err-msg" id="err-endpoint"></div></div>
+      <div class="f"><label class="lbl">API Key</label><input id="apikey" type="password" placeholder="clave"><div class="err-msg" id="err-apikey"></div></div>
+    </div>
+    <p style="font-size:11px;color:#888;margin-top:.25rem">La URL y clave se guardan solo en esta sesión del navegador.</p>
+  </div>
+</div>
+
+</div><!-- .app -->
+
+<script>
+const SITIO_SECTORES={
+  1:{label:"Pozo de la Chola",sectores:["APA","UPB1","UPB2","UPB3","UPC"]},
+  2:{label:"Moralito",sectores:["Viviendas y hallazgos especiales","Área abierta / patio","Área de viviendas","Paleocauce"]}
+};
+const TIPO_FORMAS={
+  1:[{v:1,l:"Escudilla"},{v:6,l:"Vaso"},{v:5,l:"Cuenco/Puco"}],
+  2:[{v:2,l:"Botella"},{v:3,l:"Cántaro ovoide"},{v:4,l:"Olla"},{v:7,l:"Vaso anular"}],
+  3:[{v:8,l:"Pipa"}]
+};
+const FORMA_CD={1:[1,2,3,4],2:[10,11,12],3:[13,14,15],4:[16,17,18,19],5:[5,6],6:[7],7:[8,9],8:[20,21,22]};
+const FORMA_LABEL={1:"Escudilla",2:"Botella",3:"Cántaro ovoide",4:"Olla",5:"Cuenco/Puco",6:"Vaso",7:"Vaso anular",8:"Pipa"};
+const FORMA_SVG={
+  1:'<ellipse cx="30" cy="20" rx="22" ry="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 20 Q30 36 52 20" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  2:'<path d="M18 48 Q14 32 20 18 Q30 6 40 18 Q46 32 42 48 Q36 54 30 55 Q24 54 18 48Z" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="30" cy="12" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1"/>',
+  3:'<path d="M12 50 Q8 34 16 18 Q30 5 44 18 Q52 34 48 50 Q40 60 30 61 Q20 60 12 50Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  4:'<path d="M10 50 Q7 34 14 22 Q30 8 46 22 Q53 34 50 50 Q40 62 30 63 Q20 62 10 50Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 32 Q3 29 5 24 Q7 20 11 22" fill="none" stroke="currentColor" stroke-width="1"/><path d="M52 32 Q57 29 55 24 Q53 20 49 22" fill="none" stroke="currentColor" stroke-width="1"/>',
+  5:'<path d="M8 28 Q30 48 52 28" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="28" x2="52" y2="28" stroke="currentColor" stroke-width="1.5"/>',
+  6:'<rect x="20" y="8" width="20" height="50" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="30" cy="8" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1"/>',
+  7:'<circle cx="30" cy="36" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="30" cy="36" r="9" fill="none" stroke="currentColor" stroke-width="1"/>',
+  8:'<rect x="8" y="26" width="32" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="16" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+};
+const TECNICAS=[{v:1,l:"Incisión"},{v:2,l:"Incisión y pintura"},{v:3,l:"Pintura/engobe monocromo"},{v:4,l:"Pintura bicolor"},{v:5,l:"Modelada"},{v:6,l:"Impresa"},{v:7,l:"Acanalada"},{v:8,l:"Corrugada"},{v:9,l:"Pastillaje"}];
+const TEC_DESC={1:"Líneas grabadas en pasta cruda o seca",2:"Incisión combinada con pigmento",3:"Capa uniforme de un solo color",4:"Decoración con dos colores",5:"Elementos formados manualmente",6:"Decoración por sello o rodillo",7:"Surcos paralelos anchos",8:"Protuberancias onduladas en superficie",9:"Elementos aplicados antes de la cocción"};
+const SIMETRIAS_GROUPS=[
+  {title:"Finitas diédricas",items:[{v:1,l:"d1"},{v:2,l:"d2"},{v:3,l:"d3"},{v:4,l:"d4"},{v:5,l:"d5"},{v:6,l:"d6"}]},
+  {title:"Finitas rotacionales",items:[{v:7,l:"c1"},{v:8,l:"c2"},{v:9,l:"c3"},{v:10,l:"c4"},{v:11,l:"c5"},{v:12,l:"c6"}]},
+  {title:"Unidimensionales (bandas)",items:[{v:13,l:"pmm2"},{v:14,l:"pma2"},{v:15,l:"pm11"},{v:16,l:"p1m1"},{v:17,l:"p1a1"},{v:18,l:"p112"},{v:19,l:"p111"}]},
+  {title:"Bidimensionales",items:[{v:20,l:"cm"},{v:21,l:"pm"},{v:22,l:"pg"},{v:23,l:"p1"},{v:24,l:"pmm"},{v:25,l:"cmm"},{v:26,l:"pmg"},{v:27,l:"pgg"},{v:28,l:"p2"},{v:29,l:"p4g"},{v:30,l:"p4"},{v:31,l:"p3m1"},{v:32,l:"p31m"},{v:33,l:"p3"},{v:34,l:"p3"},{v:35,l:"p6m"},{v:36,l:"p6"}]}
+];
+const SIMETRIAS_FLAT=SIMETRIAS_GROUPS.flatMap(g=>g.items);
+const ESQUEMAS_NUEVOS=["Bordes doblados","Colita de pato","Cara cuadrada","Banda","Cuadrado inciso","Ojito con círculos","Modelados zoomorfos","Herradura (pastillaje)","Ojo modelado"];
+
+let selectedTipo=0,selectedForma=0,selectedSector='';
+let camposExt=[],camposInt=[],campoIdCounter=0,currentStep=0;
+function makeCampo(){return{_id:++campoIdCounter,cd_num:"",cd_desc:"",tecnicas:[],esquemas:[],esquemas_extra:"",clase_simetria:"",colores:"",pintura_post:false,tres_lineas:false,repeticion:false,cual_esquema:""};}
+
+function showTab(t){
+  ['form','preview','ref','sheets','cfg'].forEach(x=>{
+    document.getElementById('panel-'+x).classList.toggle('active',x===t);
+    document.getElementById('tab-'+x).classList.toggle('active',x===t);
+  });
+  if(t==='preview')renderPreview();
+  if(t==='sheets')renderScript();
+  if(t==='ref')renderRef();
+}
+
+function goStep(n){
+  [0,1,2,3].forEach(i=>{
+    document.getElementById('step'+i).style.display=i===n?'':'none';
+    document.getElementById('st'+i).classList.toggle('active',i===n);
+  });
+  currentStep=n;
+}
+function nextStep(from){
+  if(from===0&&!validateStep0())return;
+  if(from===1&&!validateStep1())return;
+  if(from===2&&!validateStep2())return;
+  goStep(from+1);
+}
+
+function updateBadge(){
+  const v=document.getElementById('id_frag').value.trim();
+  document.getElementById('frag-badge').textContent=v||'sin ID';
+  document.getElementById('frag-badge').className='badge'+(v?' badge-ok':'');
+}
+function setErr(id,msg){const el=document.getElementById('err-'+id);const inp=document.getElementById(id);if(el)el.textContent=msg;if(inp)inp.classList.toggle('err-i',!!msg);}
+function clearErr(id){setErr(id,'');}
+
+function clickSitioMapa(v){document.getElementById('sitio').value=String(v);onSitioChange();}
+
+function onSitioChange(){
+  const v=Number(document.getElementById('sitio').value);
+  selectedSector='';
+  highlightDot(v);
+  const sw=document.getElementById('sector-wrap');
+  const cw=document.getElementById('cuadricula-simple-wrap');
+  if(SITIO_SECTORES[v]){sw.style.display='';cw.style.display='none';renderSectorBtns(v);document.getElementById('plano-wrap').style.display='none';}
+  else{sw.style.display='none';cw.style.display='';}
+}
+
+function highlightDot(v){
+  [1,2,3,4,7].forEach(i=>{
+    const d=document.getElementById('dot-'+i);if(!d)return;
+    const c=d.querySelector('circle');if(c){c.setAttribute('fill',i===v?'#D85A30':'#534AB7');c.setAttribute('r',i===v?'9':(i<=2?'6':'5'));}
+  });
+}
+
+function renderSectorBtns(sitioV){
+  const sec=SITIO_SECTORES[sitioV];if(!sec)return;
+  document.getElementById('sector-btns').innerHTML=sec.sectores.map(s=>`<button class="sector-btn${selectedSector===s?' active':''}" onclick="selectSector(${sitioV},'${s.replace(/'/g,"\\'")}')">${s}</button>`).join('');
+}
+
+function selectSector(sitioV,sector){
+  selectedSector=sector;
+  renderSectorBtns(sitioV);
+  document.getElementById('sector').value=sector;
+  renderPlano(sitioV,sector);
+}
+
+function renderPlano(sitioV,sector){
+  const wrap=document.getElementById('plano-wrap');
+  wrap.style.display='';
+  document.getElementById('plano-title').textContent=(sitioV===1?'Pozo de la Chola':'Moralito')+' — '+sector;
+  document.getElementById('plano-svg-wrap').innerHTML=sitioV===2?buildPlanoMoralito(sector):buildPlanoPozoChola(sector);
+}
+
+function buildPlanoMoralito(sector){
+  const zonas=[
+    {l:'Viviendas y hallazgos especiales',x:8,w:198,c:'#f5c4b3'},
+    {l:'Área abierta / patio',x:210,w:128,c:'#c0dd97'},
+    {l:'Área de viviendas',x:342,w:198,c:'#f5c4b3'},
+    {l:'Paleocauce',x:544,w:88,c:'#b5d4f4'}
+  ];
+  const rows=['A','B','C','D'];
+  let s=`<svg width="100%" viewBox="0 0 650 145" xmlns="http://www.w3.org/2000/svg" style="font-family:sans-serif">`;
+  s+=`<rect width="650" height="145" fill="#f0efe8"/>`;
+  zonas.forEach(z=>{
+    const active=sector===z.l;
+    s+=`<rect x="${z.x}" y="18" width="${z.w}" height="82" fill="${z.c}" opacity="${active?0.75:0.2}" rx="2"/>`;
+    if(active)s+=`<rect x="${z.x}" y="18" width="${z.w}" height="82" fill="none" stroke="#D85A30" stroke-width="2" rx="2"/>`;
+    s+=`<text x="${z.x+z.w/2}" y="115" text-anchor="middle" font-size="7.5" fill="${active?'#D85A30':'#555'}" font-weight="${active?'bold':'normal'}">${z.l}</text>`;
+  });
+  for(let c=0;c<=70;c+=5){const x=8+c*9.2;s+=`<line x1="${x}" y1="18" x2="${x}" y2="100" stroke="#aaa" stroke-width="0.3"/>`;if(c>0&&c%10===0)s+=`<text x="${x}" y="13" text-anchor="middle" font-size="7" fill="#999">${c}</text>`;}
+  rows.forEach((r,i)=>{const y=18+i*20.5;s+=`<line x1="8" y1="${y}" x2="632" y2="${y}" stroke="#aaa" stroke-width="0.3"/>`;s+=`<text x="2" y="${y+12}" font-size="8" fill="#888">${r}</text>`;});
+  s+=`<text x="8" y="10" font-size="8" fill="#666">↑N  escala 0——20m</text>`;
+  s+=`</svg>`;return s;
+}
+
+function buildPlanoPozoChola(sector){
+  const ups=[
+    {id:'APA',x:8,y:8,w:150,h:125},
+    {id:'UPB1',x:330,y:8,w:85,h:58},
+    {id:'UPB2',x:420,y:8,w:85,h:58},
+    {id:'UPB3',x:510,y:8,w:85,h:58},
+    {id:'UPC',x:330,y:72,w:265,h:62}
+  ];
+  let s=`<svg width="100%" viewBox="0 0 650 148" xmlns="http://www.w3.org/2000/svg" style="font-family:sans-serif">`;
+  s+=`<rect width="650" height="148" fill="#c8dba8"/>`;
+  s+=`<path d="M185 0 Q210 30 196 72 Q178 114 198 145" fill="none" stroke="#7ab8d4" stroke-width="26" stroke-linecap="round"/>`;
+  s+=`<path d="M185 0 Q210 30 196 72 Q178 114 198 145" fill="none" stroke="#9ecfe3" stroke-width="16" stroke-linecap="round"/>`;
+  s+=`<text x="193" y="74" font-size="8" fill="#3a7a98" transform="rotate(-72,193,74)">Río SF</text>`;
+  ups.forEach(u=>{
+    const active=sector===u.id;
+    const fill=active?'#EEEDFE':'#fff';
+    const stroke=active?'#D85A30':'#AFA9EC';
+    const sw=active?2:0.5;
+    s+=`<rect x="${u.x}" y="${u.y}" width="${u.w}" height="${u.h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" rx="6"/>`;
+    for(let c=20;c<u.w;c+=20)s+=`<line x1="${u.x+c}" y1="${u.y}" x2="${u.x+c}" y2="${u.y+u.h}" stroke="#ddd" stroke-width="0.4"/>`;
+    for(let r=20;r<u.h;r+=20)s+=`<line x1="${u.x}" y1="${u.y+r}" x2="${u.x+u.w}" y2="${u.y+r}" stroke="#ddd" stroke-width="0.4"/>`;
+    s+=`<text x="${u.x+u.w/2}" y="${u.y+u.h/2+5}" text-anchor="middle" font-size="${active?12:10}" font-weight="${active?'bold':'normal'}" fill="${active?'#3C3489':'#534AB7'}">${u.id}</text>`;
+  });
+  s+=`<text x="5" y="10" font-size="8" fill="#555">↑N</text>`;
+  s+=`<text x="5" y="140" font-size="7" fill="#666">UPC: pendiente de excavación</text>`;
+  s+=`</svg>`;return s;
+}
+
+function updateFaces(){const v=document.getElementById('sup_dec').value;const si=v==='2'||v==='3';const se=v==='1'||v==='3'||v==='';document.getElementById('face-ext').style.display=se?'':'none';document.getElementById('face-int').style.display=si?'':'none';const fi=document.getElementById('fotos-int-row');if(fi)fi.style.display=si?'':'none';updateTotal();}
+function toggleFotog(){document.getElementById('fotog-link').style.display=document.getElementById('fotog').checked?'':'none';}
+
+function selectTipo(t){selectedTipo=t;selectedForma=0;[1,2,3].forEach(i=>document.getElementById('tc-'+i).classList.toggle('selected',i===t));clearErr('tipo');renderFormaGrid(t);updateCDPreview();resetCamposCD();}
+
+function renderFormaGrid(t){
+  const sec=document.getElementById('forma-section');const grid=document.getElementById('forma-grid');
+  if(!t){sec.style.display='none';return;}
+  if(t===3){selectedForma=8;sec.style.display='none';updateCDPreview();return;}
+  sec.style.display='';
+  grid.innerHTML=TIPO_FORMAS[t].map(f=>`<div class="forma-card${selectedForma===f.v?' selected':''}" id="fc-${f.v}" onclick="selectForma(${f.v})"><svg width="58" height="56" viewBox="0 0 60 66" style="color:#666">${FORMA_SVG[f.v]||''}</svg><div class="fc-label">${f.l}</div><div class="fc-cds">${(FORMA_CD[f.v]||[]).map(c=>'CD'+c).join('·')}</div></div>`).join('');
+}
+
+function selectForma(v){selectedForma=v;document.querySelectorAll('.forma-card').forEach(el=>el.classList.remove('selected'));document.getElementById('fc-'+v)?.classList.add('selected');clearErr('forma');updateCDPreview();resetCamposCD();}
+function resetCamposCD(){const h=getHabilitados();camposExt.forEach(c=>{if(c.cd_num&&!h.includes(c.cd_num))c.cd_num="";});camposInt.forEach(c=>{if(c.cd_num&&!h.includes(c.cd_num))c.cd_num="";});renderCampos('ext');renderCampos('int');updateTotal();}
+function updateCDPreview(){const h=getHabilitados();const p=document.getElementById('cd-preview');if(!selectedForma){p.style.display='none';return;}p.style.display='';document.getElementById('cd-preview-pills').innerHTML=h.map(cd=>`<span class="cd-pill">CD${cd}</span>`).join('');}
+function getHabilitados(){if(!selectedForma)return Array.from({length:22},(_,i)=>i+1);return FORMA_CD[selectedForma]||[];}
+
+function validateStep0(){let ok=true;if(!document.getElementById('id_frag').value.trim()){setErr('id_frag','El ID es obligatorio.');ok=false;}else clearErr('id_frag');if(!document.getElementById('sitio').value){setErr('sitio','Seleccioná un sitio.');ok=false;}else clearErr('sitio');return ok;}
+function validateStep1(){let ok=true;if(!selectedTipo){setErr('tipo','Seleccioná el tipo de pieza.');ok=false;}else clearErr('tipo');if(selectedTipo!==3&&!selectedForma){setErr('forma','Seleccioná la forma primaria.');ok=false;}else clearErr('forma');if(!document.getElementById('sup_dec').value){setErr('sup_dec','Seleccioná la superficie decorada.');ok=false;}else clearErr('sup_dec');return ok;}
+function validateStep2(){
+  const sup=document.getElementById('sup_dec').value;const se=sup==='1'||sup==='3'||sup==='';const si=sup==='2'||sup==='3';let errs=[];
+  const check=(campos,cara)=>{campos.forEach((c,i)=>{const card=document.querySelector(`[data-campo-id="${c._id}"]`);let cErr=false;if(!c.cd_num){errs.push(`Campo ${i+1} (${cara}): seleccioná el CD.`);cErr=true;}if(c.tecnicas.length===0){errs.push(`Campo ${i+1} (${cara}): al menos una técnica.`);cErr=true;}if(c.repeticion&&!c.cual_esquema){errs.push(`Campo ${i+1} (${cara}): indicá cuál esquema se repite.`);cErr=true;}if(card)card.classList.toggle('has-err',cErr);});};
+  if(!(se&&camposExt.length>0)&&!(si&&camposInt.length>0))errs.push('Agregá al menos un campo decorativo.');
+  if(se)check(camposExt,'externa');if(si)check(camposInt,'interna');
+  const s=document.getElementById('campos-err-summary');
+  if(errs.length>0){s.style.display='';s.textContent=errs[0]+(errs.length>1?` (+${errs.length-1} más)`:'');return false;}
+  s.style.display='none';return true;
+}
+
+function addCampo(face){if(face==='ext')camposExt.push(makeCampo());else camposInt.push(makeCampo());renderCampos(face);updateTotal();}
+function removeCampo(face,id){if(face==='ext')camposExt=camposExt.filter(c=>c._id!==id);else camposInt=camposInt.filter(c=>c._id!==id);renderCampos(face);updateTotal();}
+function updateCampo(face,id,patch){const arr=face==='ext'?camposExt:camposInt;const c=arr.find(x=>x._id===id);if(!c)return;Object.assign(c,patch);if('repeticion' in patch||'esquemas' in patch||'esquemas_extra' in patch)renderCampos(face);updateTotal();}
+function toggleArr(arr,v){return arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];}
+function parseExtra(s){if(!s)return[];return s.split(/[,+\s]+/).map(x=>Number(x.trim())).filter(n=>n>0&&Number.isFinite(n));}
+function listToPlus(nums){return[...new Set(nums)].sort((a,b)=>a-b).join('+');}
+
+function renderCampos(face){
+  const arr=face==='ext'?camposExt:camposInt;
+  const cont=document.getElementById('campos-'+face);
+  cont.innerHTML='';const hab=getHabilitados();
+  if(arr.length===0){cont.innerHTML='<div style="font-size:12px;color:#888;padding:5px 0">Sin campos cargados.</div>';return;}
+  arr.forEach((c,idx)=>{
+    const esqR=listToPlus([...c.esquemas,...parseExtra(c.esquemas_extra)]);
+    const simLabel=SIMETRIAS_FLAT.find(s=>s.v===c.clase_simetria)?.l||'';
+    const div=document.createElement('div');div.className='campo-card';div.setAttribute('data-campo-id',c._id);
+    const cdOpts=hab.map(n=>`<option value="${n}"${c.cd_num===n?' selected':''}>CD ${n}</option>`).join('');
+    const tecCbs=TECNICAS.map(t=>`<label class="cb-item"><input type="checkbox"${c.tecnicas.includes(t.v)?' checked':''} onchange="updateCampo('${face}',${c._id},{tecnicas:toggleArr([...camposExt,...camposInt].find(x=>x._id===${c._id}).tecnicas,${t.v})})"> ${t.v} — ${t.l}</label>`).join('');
+    const esqCbs=Array.from({length:22},(_,i)=>`<label class="cb-item"><input type="checkbox"${c.esquemas.includes(i+1)?' checked':''} onchange="updateCampo('${face}',${c._id},{esquemas:toggleArr([...camposExt,...camposInt].find(x=>x._id===${c._id}).esquemas,${i+1})})"> ${i+1}</label>`).join('');
+    const simHtml=SIMETRIAS_GROUPS.map(g=>`<div class="sym-group"><div class="sym-group-title">${g.title}</div><div class="sym-pills">${g.items.map(s=>`<button class="sym-pill${c.clase_simetria===s.v?' selected':''}" onclick="updateCampo('${face}',${c._id},{clase_simetria:${c.clase_simetria===s.v?0:s.v}});renderCampos('${face}')">${s.l}</button>`).join('')}</div></div>`).join('');
+    div.innerHTML=`
+<div class="campo-hdr">
+  <span style="font-size:12px;font-weight:500;color:#666">Campo ${idx+1} · ${face==='ext'?'externa':'interna'}${simLabel?' · <b style="color:#534AB7">'+simLabel+'</b>':''}</span>
+  <button class="btn btn-danger" onclick="removeCampo('${face}',${c._id})">Quitar</button>
+</div>
+<div class="g2">
+  <div class="f"><label class="lbl">Campo decorativo (CD) *</label><select onchange="updateCampo('${face}',${c._id},{cd_num:Number(this.value)||''})"><option value="">Seleccionar CD</option>${cdOpts}</select></div>
+  <div class="f"><label class="lbl">Descripción (opcional)</label><input value="${c.cd_desc}" placeholder="Ej: borde interno" oninput="updateCampo('${face}',${c._id},{cd_desc:this.value})"></div>
+</div>
+<details style="margin-bottom:7px"><summary style="font-size:12px;cursor:pointer;color:#666;padding:3px 0">Técnicas *${c.tecnicas.length>0?' <b style=\'color:#534AB7\'>('+c.tecnicas.length+' sel.)</b>':' <span style=\'color:#a32d2d\'>requerido</span>'}</summary><div class="cb-group" style="margin-top:5px">${tecCbs}</div></details>
+<details style="margin-bottom:7px"><summary style="font-size:12px;cursor:pointer;color:#666;padding:3px 0">Esquemas (1–22)${c.esquemas.length>0?' <b style=\'color:#534AB7\'>('+c.esquemas.length+' sel.)</b>':''}</summary><div class="cb-group" style="margin-top:5px">${esqCbs}</div><div class="g2" style="margin-top:7px"><div class="f"><label class="lbl">Extra (&gt;22)</label><input value="${c.esquemas_extra}" placeholder="23,24" oninput="updateCampo('${face}',${c._id},{esquemas_extra:this.value})"></div><div class="f"><label class="lbl">Resultado</label><input readonly value="${esqR}"></div></div></details>
+<details style="margin-bottom:7px"><summary style="font-size:12px;cursor:pointer;color:#666;padding:3px 0">Clase de simetría${simLabel?' <b style=\'color:#534AB7\'>('+simLabel+')</b>':''}</summary><div style="margin-top:7px">${simHtml}</div></details>
+<div class="f"><label class="lbl">Colores empleados</label><input value="${c.colores}" placeholder="Ej: rojo+negro" oninput="updateCampo('${face}',${c._id},{colores:this.value})"></div>
+<div class="cb-group">
+  <label class="cb-item"><input type="checkbox"${c.pintura_post?' checked':''} onchange="updateCampo('${face}',${c._id},{pintura_post:this.checked})"> Pintura post-cocción</label>
+  <label class="cb-item"><input type="checkbox"${c.tres_lineas?' checked':''} onchange="updateCampo('${face}',${c._id},{tres_lineas:this.checked})"> Presencia de 3 líneas</label>
+  <label class="cb-item"><input type="checkbox"${c.repeticion?' checked':''} onchange="updateCampo('${face}',${c._id},{repeticion:this.checked})"> Repetición de esquema</label>
+</div>
+${c.repeticion?`<div class="f" style="margin-top:6px"><label class="lbl">Cuál esquema se repite *</label><input value="${c.cual_esquema}" placeholder="Ej: 7" oninput="updateCampo('${face}',${c._id},{cual_esquema:this.value})"></div>`:''}`;
+    cont.appendChild(div);
+  });
+}
+
+function updateTotal(){const sup=document.getElementById('sup_dec').value;const se=sup==='1'||sup==='3'||sup==='';const si=sup==='2'||sup==='3';const nE=se?camposExt.filter(c=>c.cd_num!=='').length:0;const nI=si?camposInt.filter(c=>c.cd_num!=='').length:0;document.getElementById('total_campos').value=String(nE+nI)+(nE+nI>0?` (ext:${nE} int:${nI})`:'')}
+
+function getFragData(){
+  const sup=document.getElementById('sup_dec').value;const si=sup==='2'||sup==='3';const se=sup==='1'||sup==='3'||sup==='';
+  const nE=se?camposExt.filter(c=>c.cd_num!=='').length:0;const nI=si?camposInt.filter(c=>c.cd_num!=='').length:0;
+  const sector=selectedSector||document.getElementById('sector')?.value||'';
+  const cuad=document.getElementById('cuadricula')?.value||document.getElementById('cuadricula-simple')?.value||'';
+  return{caja:document.getElementById('caja').value,id:document.getElementById('id_frag').value.trim(),sitio:Number(document.getElementById('sitio').value)||'',sigla:document.getElementById('sigla').value,sector,cuadricula:cuad,nivel:document.getElementById('nivel').value,asociado_fechados:document.getElementById('fechados').value,publicacion:document.getElementById('publicacion').value,link_publicacion:document.getElementById('link_pub').value,tipo_pieza:selectedTipo||'',forma_primaria:selectedForma||'',coccion:Number(document.getElementById('coccion').value)||'',superficie_decorada:Number(sup)||'',cantidad_campos_decorados:nE+nI,foto_ext_1:document.getElementById('foto_ext1').value,foto_ext_2:document.getElementById('foto_ext2').value,foto_int_1:si?document.getElementById('foto_int1').value:'',foto_int_2:si?document.getElementById('foto_int2').value:'',fotogrametria:document.getElementById('fotog').checked?1:0,link_fotogrametria:document.getElementById('link_fotog').value,observaciones:document.getElementById('obs').value,_se:se,_si:si};
+}
+
+function buildRows(frag){
+  const rows=[],esqRows=[];let seq=0;
+  const proc=(campos,cara)=>{campos.forEach(c=>{if(!c.cd_num)return;seq++;const esqs=[...c.esquemas,...parseExtra(c.esquemas_extra)];rows.push({campo_id:seq,id:frag.id,cara,cd_num:c.cd_num,cd_desc:c.cd_desc,tecnicas:listToPlus(c.tecnicas),esquemas:listToPlus(esqs),clase_simetria:c.clase_simetria,colores:c.colores,pintura_post_coccion:c.pintura_post?1:0,presencia_3_lineas:c.tres_lineas?1:0,repeticion_esquema:c.repeticion?1:0,cual_esquema:c.repeticion?c.cual_esquema:''});esqs.forEach(e=>esqRows.push({esquema_id:esqRows.length+1,campo_id:seq,id:frag.id,cara,cd_num:c.cd_num,esquema_num:e}));});};
+  if(frag._se)proc(camposExt,1);if(frag._si)proc(camposInt,2);return{campoRows:rows,esqRows};
+}
+
+function renderPreview(){
+  const frag=getFragData();const{campoRows,esqRows}=buildRows(frag);
+  const rows=obj=>Object.entries(obj).filter(([k])=>!k.startsWith('_')).map(([k,v])=>`<tr><td>${k}</td><td>${v===''?'<span style="color:#bbb">—</span>':v}</td></tr>`).join('');
+  let h=`<div class="preview-block"><div class="preview-block-title">Fragmentos (1 fila)</div><table class="preview-table">${rows(frag)}</table></div>`;
+  if(campoRows.length){h+=`<div class="preview-block"><div class="preview-block-title">Campos (${campoRows.length})</div>`;campoRows.forEach((r,i)=>h+=`<div style="font-size:11px;color:#888;margin:5px 0 3px">Campo ${i+1}</div><table class="preview-table">${rows(r)}</table>`);h+='</div>';}
+  if(esqRows.length){h+=`<div class="preview-block"><div class="preview-block-title">Esquemas (${esqRows.length})</div><table class="preview-table"><tr>${['esquema_id','campo_id','id','cara','cd_num','esquema_num'].map(x=>`<td><b>${x}</b></td>`).join('')}</tr>${esqRows.map(r=>`<tr><td>${r.esquema_id}</td><td>${r.campo_id}</td><td>${r.id}</td><td>${r.cara}</td><td>${r.cd_num}</td><td>${r.esquema_num}</td></tr>`).join('')}</table></div>`;}
+  document.getElementById('preview-content').innerHTML=h;
+}
+
+function renderRef(){
+  const rg=(titulo,t)=>`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:500;color:#888;margin-bottom:6px;text-transform:uppercase">${titulo}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${TIPO_FORMAS[t].map(f=>`<div style="text-align:center;padding:8px;border:0.5px solid #ddd;border-radius:8px;min-width:88px;background:#fff"><svg width="58" height="56" viewBox="0 0 60 66" style="color:#666">${FORMA_SVG[f.v]}</svg><div style="font-size:12px;font-weight:500">${f.l}</div><div style="font-size:10px;color:#888">${(FORMA_CD[f.v]||[]).map(c=>'CD'+c).join('·')}</div></div>`).join('')}</div></div>`;
+  document.getElementById('ref-formas').innerHTML=rg('Abiertas',1)+rg('Cerradas',2)+rg('Pipas',3);
+  document.getElementById('ref-tecnicas').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px">'+TECNICAS.map(t=>`<div style="padding:8px 10px;border:0.5px solid #ddd;border-radius:8px;background:#f9f8f5"><div style="font-size:12px;font-weight:500;margin-bottom:2px">${t.v} — ${t.l}</div><div style="font-size:11px;color:#888">${TEC_DESC[t.v]}</div></div>`).join('')+'</div>';
+  document.getElementById('ref-simetrias').innerHTML=SIMETRIAS_GROUPS.map(g=>`<div class="sym-group"><div class="sym-group-title">${g.title}</div><div class="sym-pills">${g.items.map(s=>`<span class="sym-pill" style="cursor:default">${s.l}</span>`).join('')}</div></div>`).join('');
+  document.getElementById('ref-esq-nuevos').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px">'+ESQUEMAS_NUEVOS.map((e,i)=>`<span style="padding:3px 10px;border:0.5px solid #ccc;border-radius:20px;font-size:12px;background:#f9f8f5">${i+23} — ${e}</span>`).join('')+'</div>';
+}
+
+async function postToSheets(ep,ak,table,payload){const res=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:ak,table,...payload})});const data=await res.json().catch(()=>({}));if(!data?.ok)throw new Error(data?.error||`HTTP ${res.status}`);return data;}
+function setStatus(kind,msg){const el=document.getElementById('status');el.style.display='';el.className='status st-'+kind;el.textContent=msg;}
+
+async function guardar(){
+  const ep=document.getElementById('endpoint').value.trim();const ak=document.getElementById('apikey').value.trim();
+  if(!ep||!ak){showTab('cfg');document.getElementById('err-endpoint').textContent=!ep?'Requerido':'';document.getElementById('err-apikey').textContent=!ak?'Requerido':'';return;}
+  if(!validateStep0()||!validateStep1()||!validateStep2()){showTab('form');goStep(currentStep<2?0:2);return;}
+  const frag=getFragData();const{campoRows,esqRows}=buildRows(frag);
+  try{
+    setStatus('saving','Guardando fragmento...');const{_se,_si,...fp}=frag;await postToSheets(ep,ak,'Fragmentos',fp);
+    setStatus('saving',`Guardando ${campoRows.length} campo(s)...`);for(const r of campoRows)await postToSheets(ep,ak,'Campos',r);
+    setStatus('saving',`Guardando ${esqRows.length} esquema(s)...`);for(const r of esqRows)await postToSheets(ep,ak,'Esquemas',r);
+    setStatus('ok',`Guardado: fragmento + ${campoRows.length} campos + ${esqRows.length} esquemas.`);
+    document.getElementById('st3').classList.add('done');
+  }catch(e){setStatus('err',String(e?.message||e));}
+}
+
+function exportCSV(){
+  const frag=getFragData();const{campoRows,esqRows}=buildRows(frag);
+  const toCSV=(hs,rows)=>hs.join(',')+'\n'+rows.map(r=>hs.map(h=>{const v=r[h]??'';return String(v).includes(',')?`"${v}"`:v;}).join(',')).join('\n');
+  const fh=['caja','id','sitio','sector','cuadricula','nivel','asociado_fechados','publicacion','link_publicacion','tipo_pieza','forma_primaria','coccion','superficie_decorada','cantidad_campos_decorados','foto_ext_1','foto_ext_2','foto_int_1','foto_int_2','fotogrametria','link_fotogrametria','observaciones'];
+  const ch=['campo_id','id','cara','cd_num','cd_desc','tecnicas','esquemas','clase_simetria','colores','pintura_post_coccion','presencia_3_lineas','repeticion_esquema','cual_esquema'];
+  const eh=['esquema_id','campo_id','id','cara','cd_num','esquema_num'];
+  const{_se,_si,...fc}=frag;
+  const blob=new Blob(['=== FRAGMENTOS ===\n'+toCSV(fh,[fc])+'\n\n=== CAMPOS ===\n'+toCSV(ch,campoRows)+'\n\n=== ESQUEMAS ===\n'+toCSV(eh,esqRows)],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`registro_${frag.id||'fragmento'}.csv`;a.click();
+}
+
+function renderScript(){
+  document.getElementById('script-code').textContent=`const API_KEY = "CAMBIA_ESTA_CLAVE";
+
+const HEADERS = {
+  Fragmentos: ["caja","id","sitio","sector","cuadricula","nivel",
+    "asociado_fechados","publicacion","link_publicacion",
+    "tipo_pieza","forma_primaria","coccion","superficie_decorada",
+    "cantidad_campos_decorados","foto_ext_1","foto_ext_2",
+    "foto_int_1","foto_int_2","fotogrametria",
+    "link_fotogrametria","observaciones"],
+  Campos: ["campo_id","id","cara","cd_num","cd_desc","tecnicas",
+    "esquemas","clase_simetria","colores","pintura_post_coccion",
+    "presencia_3_lineas","repeticion_esquema","cual_esquema"],
+  Esquemas: ["esquema_id","campo_id","id","cara","cd_num","esquema_num"]
+};
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (data.api_key !== API_KEY)
+      return resp({ok:false, error:"api_key inválida"});
+    const table = data.table;
+    if (!HEADERS[table])
+      return resp({ok:false, error:"tabla desconocida: "+table});
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(table);
+    if (!sheet) {
+      sheet = ss.insertSheet(table);
+      sheet.appendRow(HEADERS[table]);
+    }
+    sheet.appendRow(HEADERS[table].map(h => data[h] ?? ""));
+    return resp({ok:true});
+  } catch(err) {
+    return resp({ok:false, error:err.toString()});
+  }
+}
+
+function resp(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+}
+
+function copyScript(){navigator.clipboard.writeText(document.getElementById('script-code').textContent).then(()=>{const ok=document.getElementById('copy-ok');ok.style.display='';setTimeout(()=>ok.style.display='none',2000);});}
+
+camposExt=[makeCampo()];renderCampos('ext');renderCampos('int');updateTotal();renderScript();
+</script>
+</body>
+</html>
